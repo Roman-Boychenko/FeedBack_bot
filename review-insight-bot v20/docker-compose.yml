@@ -1,0 +1,30 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: review-insight-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  bot:
+    build: .
+    container_name: review-insight-bot
+    env_file:
+      - .env
+    restart: unless-stopped
+    depends_on:
+      - redis
+    ports:
+      - "${WEBHOOK_PORT}:${WEBHOOK_PORT}"
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${WEBHOOK_PORT}/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  redis-data:

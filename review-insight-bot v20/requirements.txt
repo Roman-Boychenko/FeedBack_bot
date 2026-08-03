@@ -1,0 +1,36 @@
+# Telegram Bot
+aiogram==3.15.0
+aiogram[webhooks]  # для поддержки вебхуков
+
+# Web server
+aiohttp==3.9.5
+
+# Данные
+pandas==2.2.3
+openpyxl==3.1.5
+
+# LLM-клиент (OpenAI SDK)
+openai==1.57.4
+
+# Анонимизация
+lightanon @ git+https://github.com/SoldatovAlexander/lightanon_project.git
+
+# Визуализация
+plotly==5.24.1
+wordcloud==1.9.4
+matplotlib==3.9.3
+
+# Конфигурация
+python-dotenv==1.0.1
+
+# База данных и кэш
+aiosqlite==0.20.0
+sqlalchemy==2.0.36
+redis==5.0.8
+
+# Мониторинг
+prometheus-client==0.21.1
+
+# Тесты
+pytest==8.3.4
+pytest-asyncio==0.24.0
